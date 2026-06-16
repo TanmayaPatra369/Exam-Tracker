@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamForge | GATE &amp; CAT Preparation Platform</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-dark">
+    <div class="page-shell">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Adaptive planning for high-stakes prep</p>
+          <a class="brand" href="#landing">ExamForge</a>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="theme-toggle" type="button">Switch Theme</button>
+          <button class="accent-button" id="jump-to-app" type="button">Open Workspace</button>
+        </div>
+      </header>
+
+      <section class="hero" id="landing">
+        <div class="hero-copy panel">
+          <p class="kicker">GATE + CAT Preparation Platform</p>
+          <h1>Plan smarter, recover faster, and keep momentum all the way to exam day.</h1>
+          <p class="hero-text">
+            ExamForge combines structured timelines, daily execution, test analytics, revision
+            scheduling, and an AI study coach in one focused workspace for GATE and CAT aspirants.
+          </p>
+          <div class="hero-actions">
+            <button class="accent-button" id="hero-start" type="button">Build My Plan</button>
+            <button class="ghost-button" id="hero-templates" type="button">See Templates</button>
+          </div>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+
+        <form class="auth-card panel" id="auth-form">
+          <div class="card-heading">
+            <p class="section-label">Quick onboarding</p>
+            <h2>Create your personalized preparation workspace</h2>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>Name</span>
+              <input id="name" name="name" type="text" placeholder="Tanmay Singh" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input id="password" name="password" type="password" placeholder="••••••••" required />
+            </label>
+            <label>
+              <span>Target exam</span>
+              <select id="examType" name="examType"></select>
+            </label>
+            <label>
+              <span>Current status</span>
+              <select id="status" name="status">
+                <option>Student</option>
+                <option>Working Professional</option>
+                <option>Final Year Student</option>
+              </select>
+            </label>
+            <label>
+              <span>Weekly available hours</span>
+              <input id="weeklyHours" name="weeklyHours" type="number" min="4" max="70" value="20" required />
+            </label>
+            <label>
+              <span>Target score / percentile</span>
+              <input id="targetScore" name="targetScore" type="number" min="1" max="100" value="82" required />
+            </label>
+            <label>
+              <span>Exam year</span>
+              <input id="targetYear" name="targetYear" type="number" min="2026" max="2032" value="2027" required />
+            </label>
+            <label>
+              <span>Preparation level</span>
+              <select id="prepLevel" name="prepLevel">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+            <label>
+              <span>Daily study hours</span>
+              <input id="dailyHours" name="dailyHours" type="number" min="1" max="12" value="3" required />
+            </label>
+            <label class="full-span">
+              <span>Strong subjects</span>
+              <input id="strongSubjects" name="strongSubjects" type="text" placeholder="DSA, VARC, Mathematics" />
+            </label>
+            <label class="full-span">
+              <span>Weak subjects</span>
+              <input id="weakSubjects" name="weakSubjects" type="text" placeholder="OS, LRDI, Probability" />
+            </label>
+          </div>
+
+          <div class="auth-actions">
+            <button class="accent-button" type="submit">Sign Up &amp; Generate Plan</button>
+            <button class="ghost-button" id="google-login" type="button">Continue with Google</button>
+          </div>
+          <p class="footnote">Profile data stays in local storage for this prototype.</p>
+        </form>
+      </section>
+
+      <main class="workspace" id="workspace">
+        <aside class="sidebar panel">
+          <div class="sidebar-block">
+            <p class="section-label">Profile</p>
+            <h2 id="profile-name">Guest Aspirant</h2>
+            <p id="profile-summary" class="muted-text">Complete onboarding to unlock your workspace.</p>
+          </div>
+
+          <div class="sidebar-block score-card">
+            <p class="section-label">Prediction engine</p>
+            <div class="score-value" id="prediction-primary">--</div>
+            <p id="prediction-secondary" class="muted-text">Coverage and consistency will appear here.</p>
+          </div>
+
+          <nav class="nav-list" id="tab-nav">
+            <button class="nav-button active" data-tab="dashboard" type="button">Dashboard</button>
+            <button class="nav-button" data-tab="planner" type="button">Planner</button>
+            <button class="nav-button" data-tab="timeline" type="button">Timeline Builder</button>
+            <button class="nav-button" data-tab="analytics" type="button">Analytics</button>
+            <button class="nav-button" data-tab="tests" type="button">Mock Tests</button>
+            <button class="nav-button" data-tab="resources" type="button">Resources</button>
+            <button class="nav-button" data-tab="admin" type="button">Admin</button>
+          </nav>
+
+          <div class="sidebar-block">
+            <p class="section-label">Revision alerts</p>
+            <div id="revision-alerts" class="stack-list"></div>
+          </div>
+
+          <div class="sidebar-block">
+            <p class="section-label">Study rhythm</p>
+            <div id="habit-summary" class="stack-list"></div>
+          </div>
+        </aside>
+
+        <section class="content">
+          <div class="content-header panel">
+            <div>
+              <p class="section-label">Adaptive study command center</p>
+              <h2 id="header-title">Dashboard</h2>
+            </div>
+            <div class="content-actions">
+              <button class="ghost-button" id="reset-demo" type="button">Reset Demo</button>
+            </div>
+          </div>
+
+          <section class="tab-panel active" data-tab-panel="dashboard">
+            <div class="dashboard-grid">
+              <article class="panel stat-panel">
+                <p class="section-label">Completion</p>
+                <div class="progress-ring" id="completion-ring"></div>
+                <p id="completion-copy" class="muted-text"></p>
+              </article>
+
+              <article class="panel stat-panel">
+                <p class="section-label">Study streak</p>
+                <div class="headline-number" id="streak-count">0</div>
+                <p id="streak-copy" class="muted-text"></p>
+              </article>
+
+              <article class="panel stat-panel">
+                <p class="section-label">Today’s focus</p>
+                <div class="headline-number" id="today-hours">0h</div>
+                <p id="today-copy" class="muted-text"></p>
+              </article>
+
+              <article class="panel stat-panel">
+                <p class="section-label">Mock readiness</p>
+                <div class="headline-number" id="mock-readiness">0%</div>
+                <p id="mock-copy" class="muted-text"></p>
+              </article>
+            </div>
+
+            <div class="two-column">
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Daily task planner</p>
+                    <h3>Today’s execution list</h3>
+                  </div>
+                </div>
+                <div id="daily-tasks" class="task-stack"></div>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">AI study coach</p>
+                    <h3>Ask for schedule help or recovery advice</h3>
+                  </div>
+                </div>
+                <div id="coach-feed" class="coach-feed"></div>
+                <form id="coach-form" class="inline-form">
+                  <input id="coach-input" type="text" placeholder="I missed 3 days. How should I recover?" required />
+                  <button class="accent-button" type="submit">Ask Coach</button>
+                </form>
+              </article>
+            </div>
+
+            <div class="two-column">
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Calendar</p>
+                    <h3>14-day study rhythm</h3>
+                  </div>
+                </div>
+                <div id="calendar-grid" class="calendar-grid"></div>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Insights</p>
+                    <h3>Schedule health and weak-area nudges</h3>
+                  </div>
+                </div>
+                <div id="insight-list" class="stack-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-tab-panel="planner">
+            <div class="two-column planner-layout">
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Timeline generator</p>
+                    <h3>Generate a tailored study roadmap</h3>
+                  </div>
+                </div>
+                <form id="plan-form" class="form-grid compact-grid">
+                  <label>
+                    <span>Exam</span>
+                    <select id="planner-exam"></select>
+                  </label>
+                  <label>
+                    <span>Target</span>
+                    <input id="planner-target" type="number" min="1" max="100" value="85" />
+                  </label>
+                  <label>
+                    <span>Weekly hours</span>
+                    <input id="planner-hours" type="number" min="4" max="70" value="20" />
+                  </label>
+                  <label>
+                    <span>Weeks to prepare</span>
+                    <input id="planner-weeks" type="number" min="4" max="52" value="16" />
+                  </label>
+                  <label>
+                    <span>Revision weeks</span>
+                    <input id="planner-revisions" type="number" min="1" max="12" value="3" />
+                  </label>
+                  <label>
+                    <span>Mock tests</span>
+                    <input id="planner-mocks" type="number" min="1" max="12" value="4" />
+                  </label>
+                  <button class="accent-button full-span" type="submit">Generate Personalized Plan</button>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Prebuilt templates</p>
+                    <h3>Launch with a ready-made preparation track</h3>
+                  </div>
+                </div>
+                <div id="template-list" class="template-grid"></div>
+              </article>
+            </div>
+
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="section-label">Plan summary</p>
+                  <h3>What your roadmap optimizes for</h3>
+                </div>
+              </div>
+              <div id="plan-summary" class="summary-grid"></div>
+            </article>
+          </section>
+
+          <section class="tab-panel" data-tab-panel="timeline">
+            <div class="timeline-toolbar panel">
+              <div>
+                <p class="section-label">Adaptive timeline rebalancing</p>
+                <h3>Protect revision blocks and mocks when life gets messy</h3>
+              </div>
+              <form id="rebalance-form" class="toolbar-form">
+                <input id="missed-days" type="number" min="1" max="21" placeholder="Missed days" required />
+                <button class="accent-button" type="submit">Rebalance Schedule</button>
+              </form>
+            </div>
+
+            <div class="two-column">
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Custom timeline builder</p>
+                    <h3>Drag, drop, reorder, or complete tasks</h3>
+                  </div>
+                </div>
+                <div id="timeline-list" class="timeline-list"></div>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Add custom study block</p>
+                    <h3>Inject revision weeks, tasks, or mock sessions</h3>
+                  </div>
+                </div>
+                <form id="custom-task-form" class="form-grid compact-grid">
+                  <label class="full-span">
+                    <span>Title</span>
+                    <input id="custom-title" type="text" placeholder="Revise graph algorithms" required />
+                  </label>
+                  <label>
+                    <span>Subject</span>
+                    <input id="custom-subject" type="text" placeholder="DSA" required />
+                  </label>
+                  <label>
+                    <span>Type</span>
+                    <select id="custom-type">
+                      <option value="study">Study Block</option>
+                      <option value="revision">Revision</option>
+                      <option value="mock">Mock Test</option>
+                      <option value="practice">Practice</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Week slot</span>
+                    <input id="custom-week" type="number" min="1" max="52" value="5" required />
+                  </label>
+                  <label>
+                    <span>Estimated hours</span>
+                    <input id="custom-hours" type="number" min="1" max="20" value="4" required />
+                  </label>
+                  <button class="accent-button full-span" type="submit">Add to Timeline</button>
+                </form>
+
+                <div class="section-head inline-top">
+                  <div>
+                    <p class="section-label">Revision planner</p>
+                    <h3>Spaced repetition queue</h3>
+                  </div>
+                </div>
+                <div id="revision-queue" class="stack-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-tab-panel="analytics">
+            <div class="analytics-grid">
+              <article class="panel wide-panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Subject analytics</p>
+                    <h3>Coverage, effort, and accuracy by subject</h3>
+                  </div>
+                </div>
+                <div id="subject-analytics" class="analytics-list"></div>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Accuracy trend</p>
+                    <h3>Recent mock performance</h3>
+                  </div>
+                </div>
+                <div id="trend-chart" class="chart-shell"></div>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Weak areas</p>
+                    <h3>Where the schedule should lean next</h3>
+                  </div>
+                </div>
+                <div id="weak-area-list" class="stack-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-tab-panel="tests">
+            <div class="two-column">
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Mock test system</p>
+                    <h3>Log results and get instant analysis</h3>
+                  </div>
+                </div>
+                <form id="mock-form" class="form-grid compact-grid">
+                  <label>
+                    <span>Test name</span>
+                    <input id="mock-name" type="text" placeholder="GATE CSE Mock 7" required />
+                  </label>
+                  <label>
+                    <span>Section</span>
+                    <input id="mock-section" type="text" placeholder="Full Length / QA / DSA" required />
+                  </label>
+                  <label>
+                    <span>Score</span>
+                    <input id="mock-score" type="number" min="1" max="100" value="64" required />
+                  </label>
+                  <label>
+                    <span>Accuracy</span>
+                    <input id="mock-accuracy" type="number" min="1" max="100" value="71" required />
+                  </label>
+                  <label>
+                    <span>Time taken (min)</span>
+                    <input id="mock-time" type="number" min="15" max="240" value="110" required />
+                  </label>
+                  <button class="accent-button full-span" type="submit">Save Test Result</button>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Test review</p>
+                    <h3>Improvement suggestions</h3>
+                  </div>
+                </div>
+                <div id="test-insights" class="stack-list"></div>
+              </article>
+            </div>
+
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="section-label">Mock history</p>
+                  <h3>Recent tests</h3>
+                </div>
+              </div>
+              <div id="mock-history" class="stack-list"></div>
+            </article>
+          </section>
+
+          <section class="tab-panel" data-tab-panel="resources">
+            <div class="three-column">
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Resource library</p>
+                    <h3>Notes, PDFs, and checkpoints</h3>
+                  </div>
+                </div>
+                <div id="resource-library" class="stack-list"></div>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Playlist tracker</p>
+                    <h3>Track course progress</h3>
+                  </div>
+                </div>
+                <div id="playlist-list" class="stack-list"></div>
+                <form id="playlist-form" class="inline-form">
+                  <input id="playlist-name" type="text" placeholder="Course or playlist name" required />
+                  <input id="playlist-total" type="number" min="1" max="500" placeholder="Videos" required />
+                  <button class="ghost-button" type="submit">Add Playlist</button>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">PYQ + habits</p>
+                    <h3>Consistency trackers</h3>
+                  </div>
+                </div>
+                <div id="pyq-card" class="stack-list"></div>
+                <div id="habit-cards" class="stack-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-tab-panel="admin">
+            <div class="two-column">
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Admin panel</p>
+                    <h3>Add templates and resources</h3>
+                  </div>
+                </div>
+                <form id="admin-template-form" class="form-grid compact-grid">
+                  <label class="full-span">
+                    <span>Template name</span>
+                    <input id="admin-template-name" type="text" placeholder="GATE EE 5-Month Sprint" required />
+                  </label>
+                  <label>
+                    <span>Exam</span>
+                    <select id="admin-template-exam"></select>
+                  </label>
+                  <label>
+                    <span>Duration (weeks)</span>
+                    <input id="admin-template-weeks" type="number" min="4" max="52" value="20" required />
+                  </label>
+                  <label class="full-span">
+                    <span>Focus summary</span>
+                    <input id="admin-template-focus" type="text" placeholder="Heavy revision, 6 mocks, PYQ-first approach" required />
+                  </label>
+                  <button class="accent-button full-span" type="submit">Add Template</button>
+                </form>
+              </article>
+
+              <article class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="section-label">Content inventory</p>
+                    <h3>Prototype content metrics</h3>
+                  </div>
+                </div>
+                <div id="admin-metrics" class="summary-grid"></div>
+              </article>
+            </div>
+
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="section-label">Template catalog</p>
+                  <h3>Current admin-managed templates</h3>
+                </div>
+              </div>
+              <div id="admin-template-list" class="template-grid"></div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
