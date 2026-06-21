@@ -115,7 +115,7 @@ const baseTemplates = [
 
 const seedResources = {
   gate: [
-    { title: "PYQ Vault", type: "Question Bank", note: "Filter by subject, year, and difficulty." },
+    { title: "PYQ Vault", type: "Question Bank", note: "Filter by subject, year and difficulty." },
     { title: "Formula Sprint Sheets", type: "PDF", note: "Last-week revision one-pagers." },
     { title: "Mock Review Canvas", type: "Template", note: "Post-test error analysis workflow." }
   ],
